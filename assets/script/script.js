@@ -1,360 +1,336 @@
-// Cart State Management
-const cartState = {
-  items: [], // { index, name, category, price, quantity, thumbnail }
-  total: 0
-};
-
-// Products data
-let productsData = [
+// Recipes data
+let recipesData = [
   {
-    "image": {
-      "thumbnail": "./assets/images/image-waffle-thumbnail.jpg",
-      "mobile": "./assets/images/image-waffle-mobile.jpg",
-      "tablet": "./assets/images/image-waffle-tablet.jpg",
-      "desktop": "./assets/images/image-waffle-desktop.jpg"
-    },
+    "image" : "./assets/images/image-waffle-desktop.jpg",
     "name": "Waffle with Berries",
     "category": "Waffle",
-    "price": 6.50
+    "time": "30 min",
+    "servings": "4 servings",
+    "difficulty": "Easy",
+    "ingredients": [
+      "2 cups all-purpose flour",
+      "2 tablespoons sugar",
+      "4 teaspoons baking powder",
+      "1/4 teaspoon salt",
+      "2 eggs",
+      "1 3/4 cups milk",
+      "1/2 cup vegetable oil",
+      "1 cup mixed berries",
+      "Maple syrup for serving"
+    ],
+    "instructions": [
+      "Preheat waffle iron according to manufacturer's instructions.",
+      "In a large bowl, mix together flour, sugar, baking powder and salt.",
+      "In another bowl, beat eggs and stir in milk and oil.",
+      "Pour wet ingredients into dry ingredients and mix until just combined.",
+      "Pour batter onto preheated waffle iron and cook until golden brown.",
+      "Top with fresh berries and maple syrup."
+    ]
   },
   {
-    "image": {
-      "thumbnail": "./assets/images/image-creme-brulee-thumbnail.jpg",
-      "mobile": "./assets/images/image-creme-brulee-mobile.jpg",
-      "tablet": "./assets/images/image-creme-brulee-tablet.jpg",
-      "desktop": "./assets/images/image-creme-brulee-desktop.jpg"
-    },
+    "image": "./assets/images/image-creme-brulee-desktop.jpg",
     "name": "Vanilla Bean Crème Brûlée",
     "category": "Crème Brûlée",
-    "price": 7.00
+    "time": "45 min + chilling",
+    "servings": "6 servings",
+    "difficulty": "Medium",
+    "ingredients": [
+      "2 cups heavy cream",
+      "1 vanilla bean, split lengthwise",
+      "6 egg yolks",
+      "1/2 cup granulated sugar, plus extra for topping",
+      "1/4 teaspoon salt"
+    ],
+    "instructions": [
+      "Preheat oven to 325°F (160°C).",
+      "Heat cream with vanilla bean until it simmers, then remove from heat.",
+      "Whisk egg yolks with sugar and salt until smooth.",
+      "Slowly pour hot cream into egg mixture, whisking constantly.",
+      "Strain mixture and divide among ramekins.",
+      "Bake in a water bath for 30-35 minutes until just set.",
+      "Chill for at least 4 hours, then sprinkle sugar on top and caramelize with a torch."
+    ]
   },
   {
-    "image": {
-      "thumbnail": "./assets/images/image-macaron-thumbnail.jpg",
-      "mobile": "./assets/images/image-macaron-mobile.jpg",
-      "tablet": "./assets/images/image-macaron-tablet.jpg",
-      "desktop": "./assets/images/image-macaron-desktop.jpg"
-    },
+    "image": "./assets/images/image-macaron-desktop.jpg",
     "name": "Macaron Mix of Five",
     "category": "Macaron",
-    "price": 8.00
+    "time": "2 hours",
+    "servings": "20 macarons",
+    "difficulty": "Hard",
+    "ingredients": [
+      "1 3/4 cups powdered sugar",
+      "1 cup almond flour",
+      "3 egg whites (room temperature)",
+      "1/4 cup granulated sugar",
+      "Food coloring (optional)",
+      "Buttercream or ganache for filling"
+    ],
+    "instructions": [
+      "Sift powdered sugar and almond flour together twice.",
+      "Beat egg whites until foamy, gradually add sugar and beat to stiff peaks.",
+      "Fold dry ingredients into meringue carefully until lava-like consistency.",
+      "Pipe circles onto parchment-lined baking sheets.",
+      "Let sit for 30-60 minutes until surface is dry to touch.",
+      "Bake at 300°F for 15-18 minutes.",
+      "Cool completely and sandwich with filling."
+    ]
   },
   {
-    "image": {
-      "thumbnail": "./assets/images/image-tiramisu-thumbnail.jpg",
-      "mobile": "./assets/images/image-tiramisu-mobile.jpg",
-      "tablet": "./assets/images/image-tiramisu-tablet.jpg",
-      "desktop": "./assets/images/image-tiramisu-desktop.jpg"
-    },
+    "image": "./assets/images/image-tiramisu-desktop.jpg",
     "name": "Classic Tiramisu",
     "category": "Tiramisu",
-    "price": 5.50
+    "time": "40 min + chilling",
+    "servings": "8 servings",
+    "difficulty": "Easy",
+    "ingredients": [
+      "6 egg yolks",
+      "3/4 cup sugar",
+      "1 1/3 cups mascarpone cheese",
+      "2 cups heavy cream",
+      "2 cups strong espresso, cooled",
+      "3 tablespoons coffee liqueur",
+      "24 ladyfinger cookies",
+      "Cocoa powder for dusting"
+    ],
+    "instructions": [
+      "Whisk egg yolks and sugar until thick and pale.",
+      "Add mascarpone and mix until smooth.",
+      "Whip cream to stiff peaks and fold into mascarpone mixture.",
+      "Combine espresso and coffee liqueur in a shallow dish.",
+      "Quickly dip ladyfingers in coffee mixture and layer in dish.",
+      "Spread half the mascarpone mixture over ladyfingers.",
+      "Repeat layers and dust with cocoa powder.",
+      "Refrigerate for at least 4 hours or overnight."
+    ]
   },
   {
-    "image": {
-      "thumbnail": "./assets/images/image-baklava-thumbnail.jpg",
-      "mobile": "./assets/images/image-baklava-mobile.jpg",
-      "tablet": "./assets/images/image-baklava-tablet.jpg",
-      "desktop": "./assets/images/image-baklava-desktop.jpg"
-    },
+    "image": "./assets/images/image-baklava-desktop.jpg",
     "name": "Pistachio Baklava",
     "category": "Baklava",
-    "price": 4.00
+    "time": "1 hour 30 min",
+    "servings": "24 pieces",
+    "difficulty": "Medium",
+    "ingredients": [
+      "1 package phyllo dough",
+      "2 cups pistachios, finely chopped",
+      "1 cup melted butter",
+      "1 cup sugar",
+      "1 cup water",
+      "1/2 cup honey",
+      "1 teaspoon vanilla extract",
+      "1 teaspoon ground cinnamon"
+    ],
+    "instructions": [
+      "Preheat oven to 350°F (175°C).",
+      "Mix pistachios with cinnamon.",
+      "Layer 8 sheets of phyllo in a buttered pan, brushing each with butter.",
+      "Sprinkle pistachio mixture over phyllo.",
+      "Repeat layers, ending with 8 sheets of phyllo on top.",
+      "Cut into diamond shapes and bake for 50 minutes until golden.",
+      "Make syrup by boiling sugar, water, honey and vanilla.",
+      "Pour hot syrup over baked baklava and let cool completely."
+    ]
   },
   {
-    "image": {
-      "thumbnail": "./assets/images/image-meringue-thumbnail.jpg",
-      "mobile": "./assets/images/image-meringue-mobile.jpg",
-      "tablet": "./assets/images/image-meringue-tablet.jpg",
-      "desktop": "./assets/images/image-meringue-desktop.jpg"
-    },
+    "image": "./assets/images/image-meringue-desktop.jpg",
     "name": "Lemon Meringue Pie",
     "category": "Pie",
-    "price": 5.00
+    "time": "1 hour + chilling",
+    "servings": "8 servings",
+    "difficulty": "Medium",
+    "ingredients": [
+      "1 pre-baked pie crust",
+      "1 1/2 cups sugar (divided)",
+      "1/3 cup cornstarch",
+      "1/4 teaspoon salt",
+      "1 1/2 cups water",
+      "3 egg yolks",
+      "2 tablespoons butter",
+      "1/2 cup lemon juice",
+      "3 egg whites",
+      "1/4 teaspoon cream of tartar"
+    ],
+    "instructions": [
+      "Mix 1 cup sugar, cornstarch, and salt in a saucepan.",
+      "Gradually stir in water and cook until thickened.",
+      "Whisk egg yolks, then temper with hot mixture.",
+      "Return to heat and cook for 2 minutes, stirring constantly.",
+      "Remove from heat and stir in butter and lemon juice.",
+      "Pour into baked pie crust.",
+      "Beat egg whites with cream of tartar until foamy, add remaining sugar and beat to stiff peaks.",
+      "Spread meringue over filling and bake at 350°F until golden."
+    ]
   },
   {
-    "image": {
-      "thumbnail": "./assets/images/image-cake-thumbnail.jpg",
-      "mobile": "./assets/images/image-cake-mobile.jpg",
-      "tablet": "./assets/images/image-cake-tablet.jpg",
-      "desktop": "./assets/images/image-cake-desktop.jpg"
-    },
+    "image": "./assets/images/image-cake-desktop.jpg",
     "name": "Red Velvet Cake",
     "category": "Cake",
-    "price": 4.50
+    "time": "1 hour",
+    "servings": "12 servings",
+    "difficulty": "Easy",
+    "ingredients": [
+      "2 1/2 cups all-purpose flour",
+      "1 1/2 cups sugar",
+      "1 teaspoon baking soda",
+      "1 teaspoon salt",
+      "1 teaspoon cocoa powder",
+      "1 1/2 cups vegetable oil",
+      "1 cup buttermilk",
+      "2 eggs",
+      "2 tablespoons red food coloring",
+      "1 teaspoon vanilla extract",
+      "Cream cheese frosting"
+    ],
+    "instructions": [
+      "Preheat oven to 350°F (175°C) and grease two 9-inch cake pans.",
+      "Mix flour, sugar, baking soda, salt, and cocoa powder.",
+      "In another bowl, whisk oil, buttermilk, eggs, food coloring, and vanilla.",
+      "Combine wet and dry ingredients until smooth.",
+      "Divide batter between pans and bake for 30 minutes.",
+      "Cool completely before frosting with cream cheese frosting."
+    ]
   },
   {
-    "image": {
-      "thumbnail": "./assets/images/image-brownie-thumbnail.jpg",
-      "mobile": "./assets/images/image-brownie-mobile.jpg",
-      "tablet": "./assets/images/image-brownie-tablet.jpg",
-      "desktop": "./assets/images/image-brownie-desktop.jpg"
-    },
+    "image": "./assets/images/image-brownie-desktop.jpg",
     "name": "Salted Caramel Brownie",
     "category": "Brownie",
-    "price": 4.50
+    "time": "45 min",
+    "servings": "16 brownies",
+    "difficulty": "Easy",
+    "ingredients": [
+      "1 cup butter",
+      "2 1/4 cups sugar",
+      "4 eggs",
+      "1 1/4 cups cocoa powder",
+      "1 teaspoon salt",
+      "1 teaspoon vanilla extract",
+      "1 1/2 cups all-purpose flour",
+      "1 cup caramel sauce",
+      "Sea salt for topping"
+    ],
+    "instructions": [
+      "Preheat oven to 350°F (175°C) and line a 9x13 pan with parchment.",
+      "Melt butter and stir in sugar until combined.",
+      "Beat in eggs one at a time.",
+      "Mix in cocoa powder, salt, and vanilla.",
+      "Fold in flour until just combined.",
+      "Pour half the batter into pan, drizzle with caramel, add remaining batter.",
+      "Swirl caramel with a knife and sprinkle with sea salt.",
+      "Bake for 30-35 minutes and cool before cutting."
+    ]
   },
   {
-    "image": {
-      "thumbnail": "./assets/images/image-panna-cotta-thumbnail.jpg",
-      "mobile": "./assets/images/image-panna-cotta-mobile.jpg",
-      "tablet": "./assets/images/image-panna-cotta-tablet.jpg",
-      "desktop": "./assets/images/image-panna-cotta-desktop.jpg"
-    },
+    "image": "./assets/images/image-panna-cotta-desktop.jpg",
     "name": "Vanilla Panna Cotta",
     "category": "Panna Cotta",
-    "price": 6.50
+    "time": "20 min + chilling",
+    "servings": "6 servings",
+    "difficulty": "Easy",
+    "ingredients": [
+      "2 cups heavy cream",
+      "1 cup whole milk",
+      "1/3 cup sugar",
+      "1 vanilla bean or 2 teaspoons vanilla extract",
+      "2 1/4 teaspoons unflavored gelatin",
+      "3 tablespoons cold water",
+      "Fresh berries for serving"
+    ],
+    "instructions": [
+      "Sprinkle gelatin over cold water and let stand for 5 minutes.",
+      "Heat cream, milk, sugar, and vanilla in a saucepan until steaming (don't boil).",
+      "Remove from heat and whisk in softened gelatin until dissolved.",
+      "Strain mixture and divide among 6 ramekins or glasses.",
+      "Refrigerate for at least 4 hours until set.",
+      "Serve with fresh berries or fruit compote."
+    ]
   }
 ];
 
 // Initialize the application
-async function init() {
-  renderProducts();
+function init() {
+  renderRecipes();
   setupEventListeners();
 }
 
-// Render products dynamically
-function renderProducts() {
-  const productsGrid = document.getElementById('productsGrid');
-  productsGrid.innerHTML = '';
+// Render recipes dynamically
+function renderRecipes() {
+  const recipesGrid = document.getElementById('recipesGrid');
+  recipesGrid.innerHTML = '';
 
-  productsData.forEach((product, index) => {
-    const productCard = document.createElement('div');
-    productCard.className = 'product-card';
-    productCard.innerHTML = `
-      <div class="product-image-container" id="imageContainer-${index}">
-        <picture>
-          <source media="(min-width: 1440px)" srcset="${product.image.desktop}">
-          <source media="(min-width: 768px)" srcset="${product.image.tablet}">
-          <source media="(min-width: 375px)" srcset="${product.image.mobile}">
-          <img src="${product.image.mobile}" alt="${product.name}" class="product-image">
-        </picture>
+  recipesData.forEach((recipe, index) => {
+    const recipeCard = document.createElement('div');
+    recipeCard.className = 'recipe-card';
+    recipeCard.innerHTML = `
+      <div class="recipe-image-container">
+        <img src="${recipe.image}" alt="${recipe.name}" class="recipe-image">
         
-        <button class="product-add-btn" id="addBtn-${index}" onclick="addToCart(${index})">
-          <img src="./assets/images/icon-add-to-cart.svg" alt="Add to cart">
-          <span>Add to Cart</span>
+        <button class="view-recipe-btn" onclick="viewRecipe(${index})">
+          <span>📖 View Recipe</span>
         </button>
-        
-        <div class="product-quantity-control" id="quantityControl-${index}">
-          <button class="quantity-btn" onclick="decrementQuantity(${index})" aria-label="Decrease quantity">
-            <img src="./assets/images/icon-decrement-quantity.svg" alt="Decrease">
-          </button>
-          <span class="quantity-value" id="quantity-${index}">1</span>
-          <button class="quantity-btn" onclick="incrementQuantity(${index})" aria-label="Increase quantity">
-            <img src="./assets/images/icon-increment-quantity.svg" alt="Increase">
-          </button>
-        </div>
       </div>
       
-      <div class="product-info">
-        <p class="product-category">${product.category}</p>
-        <h3 class="product-name">${product.name}</h3>
-        <p class="product-price">$${product.price.toFixed(2)}</p>
+      <div class="recipe-info">
+        <p class="recipe-category">${recipe.category}</p>
+        <h3 class="recipe-name">${recipe.name}</h3>
+        <p class="recipe-meta-text">⏱️ ${recipe.time} • 🍽️ ${recipe.servings}</p>
       </div>
     `;
     
-    productsGrid.appendChild(productCard);
+    recipesGrid.appendChild(recipeCard);
   });
 }
 
-// Add item to cart
-function addToCart(index) {
-  const product = productsData[index];
+// View recipe details
+function viewRecipe(index) {
+  const recipe = recipesData[index];
   
-  // Check if item already exists in cart
-  const existingItem = cartState.items.find(item => item.index === index);
+  // Update popup content
+  document.getElementById('popupImage').src = recipe.image;
+  document.getElementById('popupImage').alt = recipe.name;
+  document.getElementById('popupTitle').textContent = recipe.name;
+  document.getElementById('popupCategory').textContent = recipe.category;
+  document.getElementById('popupTime').textContent = recipe.time;
+  document.getElementById('popupServings').textContent = recipe.servings;
+  document.getElementById('popupDifficulty').textContent = recipe.difficulty;
   
-  if (existingItem) {
-    existingItem.quantity++;
-  } else {
-    cartState.items.push({
-      index: index,
-      name: product.name,
-      category: product.category,
-      price: product.price,
-      quantity: 1,
-      thumbnail: product.image.thumbnail
-    });
-  }
-  
-  // Update UI
-  toggleProductUI(index, true);
-  updateQuantityDisplay(index);
-  updateCart();
-}
-
-// Increment quantity
-function incrementQuantity(index) {
-  const item = cartState.items.find(item => item.index === index);
-  if (item) {
-    item.quantity++;
-    updateQuantityDisplay(index);
-    updateCart();
-  }
-}
-
-// Decrement quantity
-function decrementQuantity(index) {
-  const item = cartState.items.find(item => item.index === index);
-  if (item) {
-    item.quantity--;
-    if (item.quantity === 0) {
-      removeFromCart(index);
-    } else {
-      updateQuantityDisplay(index);
-      updateCart();
-    }
-  }
-}
-
-// Remove item from cart
-function removeFromCart(index) {
-  cartState.items = cartState.items.filter(item => item.index !== index);
-  toggleProductUI(index, false);
-  updateCart();
-}
-
-// Toggle product UI between add button and quantity control
-function toggleProductUI(index, showQuantityControl) {
-  const addBtn = document.getElementById(`addBtn-${index}`);
-  const quantityControl = document.getElementById(`quantityControl-${index}`);
-  const imageContainer = document.getElementById(`imageContainer-${index}`);
-  
-  if (showQuantityControl) {
-    addBtn.style.display = 'none';
-    quantityControl.classList.add('active');
-    imageContainer.classList.add('active');
-  } else {
-    addBtn.style.display = 'flex';
-    quantityControl.classList.remove('active');
-    imageContainer.classList.remove('active');
-  }
-}
-
-// Update quantity display
-function updateQuantityDisplay(index) {
-  const item = cartState.items.find(item => item.index === index);
-  const quantityElement = document.getElementById(`quantity-${index}`);
-  if (item && quantityElement) {
-    quantityElement.textContent = item.quantity;
-  }
-}
-
-// Update cart display
-function updateCart() {
-  const cartCount = cartState.items.reduce((sum, item) => sum + item.quantity, 0);
-  const cartTotal = cartState.items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-  
-  // Update cart count
-  document.getElementById('cartCount').textContent = cartCount;
-  
-  // Update total
-  cartState.total = cartTotal;
-  document.getElementById('cartTotal').textContent = `$${cartTotal.toFixed(2)}`;
-  
-  // Show/hide cart content
-  const cartEmpty = document.getElementById('cartEmpty');
-  const cartContent = document.getElementById('cartContent');
-  
-  if (cartState.items.length === 0) {
-    cartEmpty.style.display = 'block';
-    cartContent.style.display = 'none';
-  } else {
-    cartEmpty.style.display = 'none';
-    cartContent.style.display = 'block';
-    renderCartItems();
-  }
-}
-
-// Render cart items
-function renderCartItems() {
-  const cartItems = document.getElementById('cartItems');
-  cartItems.innerHTML = '';
-  
-  cartState.items.forEach(item => {
-    const cartItem = document.createElement('div');
-    cartItem.className = 'cart-item';
-    cartItem.innerHTML = `
-      <div class="cart-item-info">
-        <p class="cart-item-name">${item.name}</p>
-        <div class="cart-item-details">
-          <span class="cart-item-quantity">${item.quantity}x</span>
-          <span class="cart-item-price">@ $${item.price.toFixed(2)}</span>
-          <span class="cart-item-total">$${(item.price * item.quantity).toFixed(2)}</span>
-        </div>
-      </div>
-      <button class="cart-item-remove" onclick="removeFromCart(${item.index})" aria-label="Remove item">
-        <img src="./assets/images/icon-remove-item.svg" alt="Remove">
-      </button>
-    `;
-    cartItems.appendChild(cartItem);
-  });
-}
-
-// Show order confirmation popup
-function showOrderConfirmation() {
-  const popupOverlay = document.getElementById('popupOverlay');
-  const popupItems = document.getElementById('popupItems');
-  const popupTotal = document.getElementById('popupTotal');
-  
-  // Render popup items
-  popupItems.innerHTML = '';
-  cartState.items.forEach(item => {
-    const popupItem = document.createElement('div');
-    popupItem.className = 'popup-item';
-    popupItem.innerHTML = `
-      <img src="${item.thumbnail}" alt="${item.name}" class="popup-item-image">
-      <div class="popup-item-info">
-        <p class="popup-item-name">${item.name}</p>
-        <div class="popup-item-details">
-          <span class="popup-item-quantity">${item.quantity}x</span>
-          <span class="popup-item-price">@ $${item.price.toFixed(2)}</span>
-        </div>
-      </div>
-      <span class="popup-item-total">$${(item.price * item.quantity).toFixed(2)}</span>
-    `;
-    popupItems.appendChild(popupItem);
+  // Render ingredients
+  const ingredientsList = document.getElementById('popupIngredients');
+  ingredientsList.innerHTML = '';
+  recipe.ingredients.forEach(ingredient => {
+    const li = document.createElement('li');
+    li.textContent = ingredient;
+    ingredientsList.appendChild(li);
   });
   
-  // Update popup total
-  popupTotal.textContent = `$${cartState.total.toFixed(2)}`;
+  // Render instructions
+  const instructionsList = document.getElementById('popupInstructions');
+  instructionsList.innerHTML = '';
+  recipe.instructions.forEach(instruction => {
+    const li = document.createElement('li');
+    li.textContent = instruction;
+    instructionsList.appendChild(li);
+  });
   
   // Show popup
-  popupOverlay.style.display = 'flex';
+  document.getElementById('popupOverlay').style.display = 'flex';
   document.body.style.overflow = 'hidden';
 }
 
-// Start new order (reset cart)
-function startNewOrder() {
-  // Reset cart state
-  cartState.items.forEach(item => {
-    toggleProductUI(item.index, false);
-  });
-  
-  cartState.items = [];
-  cartState.total = 0;
-  
-  // Update UI
-  updateCart();
-  
-  // Hide popup
-  const popupOverlay = document.getElementById('popupOverlay');
-  popupOverlay.style.display = 'none';
+// Close popup
+function closePopup() {
+  document.getElementById('popupOverlay').style.display = 'none';
   document.body.style.overflow = 'auto';
 }
 
 // Setup event listeners
 function setupEventListeners() {
-  // Confirm order button
-  document.getElementById('confirmOrderBtn').addEventListener('click', showOrderConfirmation);
-  
-  // Start new order button
-  document.getElementById('startNewOrderBtn').addEventListener('click', startNewOrder);
+  document.getElementById('closePopupBtn').addEventListener('click', closePopup);
   
   // Close popup when clicking outside
   document.getElementById('popupOverlay').addEventListener('click', (e) => {
     if (e.target.id === 'popupOverlay') {
-      startNewOrder();
+      closePopup();
     }
   });
 }
