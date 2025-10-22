@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+    <link rel="stylesheet" href="./assets/style/style.css">
+    
+    <title>Frontend Mentor | Product list with cart</title>
+  </head>
+  <body>
+    <main class="container">
+      <section class="products-section">
+        <h1 class="products-title">Desserts</h1>
+        <div class="products-grid" id="productsGrid">
+          <!-- Products will be dynamically generated here -->
+        </div>
+      </section>
+
+      <aside class="cart-section">
+        <h2 class="cart-title">Your Cart (<span id="cartCount">0</span>)</h2>
+        
+        <div class="cart-empty" id="cartEmpty">
+          <img src="./assets/images/illustration-empty-cart.svg" alt="Empty cart" class="cart-empty-image">
+          <p class="cart-empty-text">Your added items will appear here</p>
+        </div>
+
+        <div class="cart-content" id="cartContent" style="display: none;">
+          <div class="cart-items" id="cartItems">
+            <!-- Cart items will be dynamically generated here -->
+          </div>
+          
+          <div class="cart-total">
+            <span class="cart-total-label">Order Total</span>
+            <span class="cart-total-value" id="cartTotal">$0.00</span>
+          </div>
+
+          <button class="cart-confirm-btn" id="confirmOrderBtn">Confirm Order</button>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Order Confirmation Popup -->
+    <div class="popup-overlay" id="popupOverlay" style="display: none;">
+      <div class="popup">
+        <img src="./assets/images/icon-order-confirmed.svg" alt="Order confirmed" class="popup-icon">
+        <h2 class="popup-title">Order Confirmed</h2>
+        <p class="popup-subtitle">We hope you enjoy your food!</p>
+        
+        <div class="popup-items" id="popupItems">
+          <!-- Order items will be dynamically generated here -->
+        </div>
+
+        <div class="popup-total">
+          <span class="popup-total-label">Order Total</span>
+          <span class="popup-total-value" id="popupTotal">$0.00</span>
+        </div>
+
+        <button class="popup-confirm-btn" id="startNewOrderBtn">Start New Order</button>
+      </div>
+    </div>
+
+    <script src="./assets/script/script.js"></script>
+  </body>
+</html>
